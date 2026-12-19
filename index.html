@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oral leukoplakia AI project</title>
+<meta name="claude:search" content="A detailed explainer website for a PhD project on an AI screening tool that recognises oral leukoplakia, a precancerous white patch, from mouth photographs. Readers drag a slider to see where the model looked, follow the model step by step, read every result and limitation, and try a screening simulator. Rose and wine colours, large figures, long scrolling page. Also known as a research project page or thesis explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0c11);--ink:light-dark(#32101b,#fbebe8);--mut:light-dark(#6d4450,#d6b3b8);--rose:light-dark(#f5bdb3,#54202e);--pale:light-dark(#fdefeb,#2a131a);--line:light-dark(#e9c9c4,#5b313c);--wine:light-dark(#6f1a35,#3d0e1e);--acc:light-dark(#1746c9,#9db8ff);--soft:light-dark(#d9a8a8,#8a5662)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,figure{margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(29px,3.6vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p,li{max-width:68ch}a{color:var(--acc)}img{max-width:100%;display:block}
+sup{line-height:0;font-size:.72em}sup a{text-decoration:none;font-weight:700}
+small,.s{font-size:14px;line-height:1.5;color:var(--mut)}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.in{max-width:1180px;margin:auto;display:grid;gap:28px}
+.rose{background:var(--rose)}.pale{background:var(--pale)}.wine{background:var(--wine);color:#fff;--mut:#f3cfd0;--acc:#ffd5cc;--line:#a0506a}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.top{align-items:start}.st{display:grid;gap:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:12px 11px;min-height:46px}nav a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{padding-block:clamp(28px,4vw,56px)}.hero p{font-size:19px}
+.wipe{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center;border-radius:20px;overflow:hidden;--x:52%}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wipe .h{clip-path:inset(0 0 0 var(--x))}
+.wipe i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff}
+.wipe i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%236f1a35' stroke-width='3'%3E%3Cpath d='M17 14l-8 8 8 8M27 14l8 8-8 8'/%3E%3C/svg%3E")}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.wipe:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+.wipe b{position:absolute;bottom:14px;background:#32101b;color:#fff;font-size:14px;padding:5px 11px;border-radius:99px;pointer-events:none}
+.pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:500 16px Onest,sans-serif;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px 32px}
+.figs b{display:block;font-size:clamp(38px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 36px}.grid>*{border-top:2px solid var(--ink);padding-top:12px}.wine .grid>*{border-color:#fff}
+.grid h3{margin-bottom:5px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:12px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}
+.bar span:nth-child(2){height:26px;background:color-mix(in srgb,var(--soft) 32%,transparent);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--soft)}.bar.on i{background:var(--acc)}.bar.on{font-weight:700}.bar span:last-child{font-weight:700;text-align:right}
+.flow{list-style:none;padding:0;display:grid;gap:0;counter-reset:n}
+.flow li{max-width:none;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1.2fr) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.flow .s b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}.me td{font-weight:700;color:var(--acc)}
+.dots{display:grid;grid-template-columns:repeat(18,1fr);gap:clamp(3px,.6vw,7px)}.dots i{aspect-ratio:1;border-radius:50%;background:#fff}.dots .o{background:var(--acc)}.dots .x{background:none;border:3px solid var(--ink)}
+.crowd{display:grid;grid-template-columns:repeat(40,1fr);gap:2px}.crowd i{aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--soft) 42%,transparent)}.crowd .tp{background:#8fb0ff}.crowd .fp{background:#e0604c}.crowd .fn{background:#fff}
+.key{display:grid;gap:8px;list-style:none;padding:0}.key li{display:grid;grid-template-columns:18px 3.2em 1fr;gap:10px;align-items:baseline}.key i{width:16px;height:16px;border-radius:3px;align-self:center}.key b{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range].r{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.big{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.note{background:var(--pale);padding:18px 22px;border-radius:12px;max-width:none}.pale .note{background:var(--bg)}.note b:first-child{color:var(--acc)}
+.chart{background:#fff;border-radius:12px;padding:12px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;font-size:18px}details>:not(summary){padding-bottom:18px}
+#refs li{font-size:15px;margin-bottom:8px;max-width:90ch;overflow-wrap:anywhere}
+footer{font-size:15px}footer a{color:#ffd5cc}
+svg text{font:600 15px Onest,sans-serif;fill:var(--ink)}svg .t{font-weight:400;font-size:13px;fill:var(--mut)}
+@media(max-width:760px){.flow li{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 4.4em;gap:8px;font-size:15px}.crowd{grid-template-columns:repeat(40,1fr);gap:1px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band rose hero" id="top"><div class="in two">
+ <div class="st"><h1>Teaching a computer to spot an early warning sign of mouth cancer</h1>
+ <p>Oral leukoplakia is a white patch that can turn into cancer. This PhD project built LeuLDA-Net, an AI model that recognises it from an ordinary photograph and shows which area influenced its answer.</p>
+ <p><b>In five-fold testing it was right about 94 times out of 100.</b> It has not yet been tested on new patients from other clinics, so it is a research tool and not a medical device.</p>
+ <p class="s">Ph.D. scholar: Dipali Wankhade. Supervisor: Dr. Chitra Dhawale. Co-supervisor: Dr. Mrunal Meshram. AIHER, Sawangi (Meghe), Wardha.</p></div>
+ <div class="st"><div class="wipe" id="wp"><img id="w1" src="img/olk.jpg" alt="Photograph of a mouth with leukoplakia"><img id="w2" class="h" src="img/olk-heat.jpg" alt="The same photograph with the model's heat map"><i></i><b style="left:14px">Photo</b><b style="right:14px">Where the AI looked</b><input type="range" id="wipe" min="0" max="100" value="52" aria-label="Slide between the photo and the heat map"></div>
+ <div class="pick"><button id="b-olk" aria-pressed="true">Leukoplakia</button><button id="b-normal" aria-pressed="false">Healthy mouth</button></div>
+ <p class="s" style="text-align:center;margin:auto">Drag across the picture. Red and yellow areas influenced the answer most. The map is a rough guide, not an outline of the patch.</p></div>
+</div></header>
+<nav aria-label="Sections"><a href="#problem">Problem</a><a href="#gap">Earlier work</a><a href="#aim">Aim</a><a href="#data">Photos</a><a href="#design">Design</a><a href="#model">Model</a><a href="#training">Training</a><a href="#results">Results</a><a href="#compare">Comparison</a><a href="#trust">Trust</a><a href="#screening">Simulator</a><a href="#tool">Website tool</a><a href="#limits">Limits</a><a href="#output">Output</a><a href="#questions">Questions</a></nav>
+
+<main>
+<section class="band" id="problem"><div class="in"><h2>The patch is easy to see and hard to judge</h2>
+ <div class="two top"><div class="st"><p>Oral leukoplakia (OLK) is the most common of the oral potentially malignant disorders, the group of mouth conditions that can become cancer. It is a <b>diagnosis of exclusion</b>: a white patch is called leukoplakia only after other causes have been ruled out.</p><p>It is not cancer. But some patches change into cancer later, and finding them early improves the outcome. The usual path is a visual examination followed by a biopsy, in which a small tissue sample is studied under a microscope.</p></div>
+ <div class="st"><p>Three things get in the way. Judging by eye is subjective, so two examiners may disagree. Specialists are scarce in rural India. And the photographs themselves vary in light, angle and camera, while the patches vary in size, colour and place.</p><p>A photo-based aid could help decide who should see a specialist first. It would support the doctor. It would not replace the doctor or the biopsy.</p></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Current way</th><th>What it does</th><th>Where it falls short</th></tr></thead><tbody>
+ <tr><td><b>Check by a dentist</b></td><td>Looks for patches by eye</td><td>Depends on skill, and specialists are few</td></tr>
+ <tr><td><b>Dye or special light</b></td><td>Toluidine blue, autofluorescence</td><td>Low specificity (many false alarms), and needs training</td></tr>
+ <tr><td><b>Biopsy</b></td><td>Laboratory study of tissue, the gold standard</td><td>Invasive, costly and needs a specialist</td></tr>
+ <tr><td><b>Existing AI tools</b></td><td>Read photographs of the mouth</td><td>Rarely dedicated to leukoplakia, often unexplained, seldom tested independently</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band pale" id="gap"><div class="in"><h2>What earlier studies left open</h2>
+ <div class="two top"><div class="st"><p>The literature was searched on 10 December 2026 in PubMed, Europe PMC and arXiv, for English papers from 2023 to 2026, using the PRISMA 2020 and PRISMA-S reporting standards.<sup><a href="#ref1">1</a>, <a href="#ref2">2</a></sup> Twelve studies were reviewed in detail: 4 from the databases and 8 found by following citations.</p></div><div id="funnel"></div></div>
+ <div class="scroll"><table class="stack" id="lit"><thead><tr><th>Study</th><th>What they did</th><th>Reported result</th><th>What was still missing</th></tr></thead><tbody></tbody></table></div>
+ <div class="grid" id="gaps"></div>
+</div></section>
+
+<section class="band wine" id="aim"><div class="in"><h2>Study, test, build, deliver</h2>
+ <p style="font-size:19px">The aim was to study existing AI screening tools for oral precancerous lesions, and to develop an accurate, explainable and usable tool that detects oral leukoplakia from clinical photographs.</p>
+ <div class="grid"><div><h3>Study</h3><p>Which AI screening tools exist for oral precancer?</p><p class="s">Achieved: 12 studies reviewed in detail.</p></div><div><h3>Test</h3><p>How accurate and usable is an existing tool?</p><p class="s">Accuracy measured. Usability could not be rated, because no reviewed tool had been released as an app.</p></div><div><h3>Build</h3><p>Can a two-branch, explainable model detect leukoplakia accurately?</p><p class="s">Achieved, with testing on one dataset.</p></div><div><h3>Deliver</h3><p>Can it be delivered as a usable web tool?</p><p class="s">The website works. The formal user study is pending.</p></div></div>
+ <p>The formal hypothesis compared LeuLDA-Net with existing models on the same test photographs. The null hypothesis, that their accuracy is equal, <b>was not rejected</b> (McNemar exact p of 0.453 or higher). That means no difference was shown. It does not prove that they are identical.</p>
+</div></section>
+
+<section class="band" id="data"><div class="in"><h2>539 photographs, already labelled by experts</h2>
+ <div class="two top"><div class="st"><p>The photographs come from a public, de-identified collection, the Dataset of Oral Mucosal Diseases on Hugging Face.<sup><a href="#ref15">15</a></sup> Two classes were used: normal oral mucosa and oral leukoplakia. The expert label supplied with each photograph was taken as the correct answer.</p><p>They were split 80:20, keeping the same balance in both parts. The model learnt from 431 and was examined on the other 108.</p></div><div id="split"></div></div>
+ <div class="grid"><div><h3>Was the exam large enough?</h3><p>Buderer's formula<sup><a href="#ref18">18</a></sup> for an expected sensitivity of 90% and a margin of 10% asks for 35 leukoplakia cases, or about 75 photographs. The test set had 51 cases among 108.</p></div><div><h3>Were photographs repeated?</h3><p>A duplicate search (MD5 and perceptual hash) found four pairs. None was divided between learning and test sets in the main experiment. Removing all eight changed the cross-validated accuracy only from 93.69% to 93.60%.</p></div><div><h3>Was consent needed?</h3><p>The study is retrospective and treated no patient. The main dataset is public and has no identities. A further 15 photographs from SPDC were used with written departmental permission, and are not shown on this page.</p></div></div>
+</div></section>
+
+<section class="band rose" id="design"><div class="in"><h2>How the study was designed</h2>
+ <p>This is a retrospective, computational study of diagnostic accuracy, carried out at the Faculty of Science and Technology, AIHER, Wardha, from July 2023 to December 2026. Because it tests a diagnostic tool and not a treatment, it follows the PIRD format instead of PICO.</p>
+ <div class="two top"><div class="st"><h3>PIRD: who, what, against what, to find what</h3><table class="stack"><thead><tr><th>Part</th><th>In this study</th></tr></thead><tbody><tr><td><b>Population</b></td><td>Clinical photographs of normal mucosa and leukoplakia</td></tr><tr><td><b>Index test</b></td><td>LeuLDA-Net, with existing models as comparators</td></tr><tr><td><b>Reference</b></td><td>The expert label supplied with the dataset</td></tr><tr><td><b>Diagnosis</b></td><td>Leukoplakia or normal, measured by sensitivity, specificity, accuracy and AUC</td></tr></tbody></table></div>
+ <div class="st"><h3>FINER: are these good research questions?</h3><table class="stack"><thead><tr><th>Check</th><th>Why it holds</th></tr></thead><tbody><tr><td><b>Feasible</b></td><td>A public dataset and a free cloud computer were enough</td></tr><tr><td><b>Interesting</b></td><td>Objective early detection, without a cut</td></tr><tr><td><b>Novel</b></td><td>A two-branch, explainable tool for leukoplakia</td></tr><tr><td><b>Ethical</b></td><td>De-identified data, for decision support only</td></tr><tr><td><b>Relevant</b></td><td>Leukoplakia is common in India and specialists are scarce</td></tr></tbody></table></div></div>
+ <h3>Four phases, one for each objective</h3>
+ <div class="grid"><div><h3>Phase 1</h3><p>Literature review, research gap and research questions.</p></div><div><h3>Phase 2</h3><p>Re-evaluation of existing models on the same photographs.</p></div><div><h3>Phase 3</h3><p>Design, training and explanation of LeuLDA-Net.</p></div><div><h3>Phase 4</h3><p>OralScan AI website, and preparation of the usability study.</p></div></div>
+</div></section>
+
+<section class="band pale" id="model"><div class="in"><h2>Two experts look, then agree on an answer</h2>
+ <p>LeuLDA-Net stands for Leukoplakia Lesion-aware Dual-branch Attention Network. Two image networks read the same photograph. Three further parts join, widen and focus what they found.</p>
+ <svg id="arch" role="img" aria-label="Diagram: the photo goes to VGG16-BN and Xception, then GFF, DFE, LAM and a final probability. A heat map is taken from LAM." style="width:100%"></svg>
+ <ol class="flow" id="flow"></ol>
+</div></section>
+
+<section class="band" id="training"><div class="in"><h2>It did not start from zero</h2>
+ <div class="two top"><div class="st"><p>Both expert networks had already learnt edges, colours and shapes from ImageNet, a very large collection of everyday pictures. This is called <b>transfer learning</b>, and it helps when medical photographs are few.</p><p>The model was then shown 431 mouth photographs with their correct labels, 32 at a time. After each group it measured its error and adjusted itself slightly. The already trained networks were adjusted ten times more gently than the new parts, so they did not forget what they knew.</p></div>
+ <div class="st"><p>In every round each learning photograph was randomly varied: flipped, changed in colour or contrast, rotated, or partly blanked out. This imitates real differences between cameras and clinics. Test photographs were never varied.</p><p>No lighting correction was applied, because the final tool has to cope with raw phone photographs. Training could run for 60 rounds. It was best at round 20 and stopped at round 30, when ten rounds had passed without improvement.</p></div></div>
+ <details><summary>Full training settings</summary><table class="stack"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody id="sets"></tbody></table></details>
+</div></section>
+
+<section class="band rose" id="results"><div class="in"><h2>About 94% is the number to trust</h2>
+ <div class="two top"><div class="st"><h3>The first exam: 107 of 108 correct</h3><div class="dots" id="dots"></div><p class="s">Each dot is one test photograph. Blue: 51 leukoplakia, all caught. White: 56 healthy, correctly cleared. Ring: 1 healthy mouth flagged by mistake.</p><p>That is 99.07% accuracy (95% CI 94.95 to 99.98). But the best version of the model was picked using these same 108 photographs. It is like choosing a student's best attempt at one exam, so the figure is optimistic.</p></div>
+ <div class="st"><h3>The stricter exam: five rounds</h3><div id="folds"></div><p>In five-fold cross-validation every one of the 539 photographs was tested exactly once, and the best version was chosen on separate photographs. Overall, 505 were classified correctly, with 17 missed leukoplakias and 17 false alarms.</p></div></div>
+ <div class="figs"><div><b>93.7%</b>accuracy, ± 2.6. How often the model is right overall.</div><div><b>93.3%</b>sensitivity, ± 3.3. Of all leukoplakias, how many are caught.</div><div><b>94.0%</b>specificity, ± 4.1. Of all healthy mouths, how many are cleared.</div><div><b>0.983</b>AUC, ± 0.011. How well the groups are separated. 1 is perfect and 0.5 is guessing.</div></div>
+ <details><summary>All measures from the first exam</summary><table class="stack"><thead><tr><th>Measure</th><th>Value</th><th>95% confidence interval</th></tr></thead><tbody><tr><td>Accuracy</td><td>99.07%</td><td>94.95 to 99.98</td></tr><tr><td>Sensitivity</td><td>100%</td><td>93.02 to 100</td></tr><tr><td>Specificity</td><td>98.25%</td><td>90.61 to 99.96</td></tr><tr><td>Positive predictive value</td><td>98.08%</td><td>89.74 to 99.95</td></tr><tr><td>Negative predictive value</td><td>100%</td><td>93.62 to 100</td></tr><tr><td>F1, AUC, average precision</td><td>99.03%, 0.996, 0.995</td><td></td></tr></tbody></table></details>
+</div></section>
+
+<section class="band" id="compare"><div class="in"><h2>Similar to existing models, not better</h2>
+ <div class="two top"><div class="st"><h3>Same photographs, same training</h3><div id="models"></div><p>None of the reviewed tools had released a model that could be run. So three well-known networks were trained in the same way and given the same 108 photographs. The gaps could easily be chance: McNemar p was 0.453, 0.453 and 1.000.</p><p class="s">LeuLDA-Net scores 105 here and 107 above because it was trained again from the start for a fair comparison.</p></div>
+ <div class="st"><h3>Removing one part at a time</h3><div id="abl"></div><p>This is an ablation study. Taking out any of the three special parts made no significant difference (p = 1.000 each time). Without GFF, two more leukoplakias were missed, but that is also within chance.</p><p class="s">Here the best version was chosen on separate photographs, a stricter rule than in the first exam.</p></div></div>
+ <p class="note"><b>What this means.</b> The accuracy comes mainly from the two pretrained networks. On this dataset the added parts did not raise it. LAM still has a use: the heat map is taken from it. Larger and more varied data are needed to settle the question.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Accuracy</th><th>Sensitivity</th><th>Specificity</th><th>Size</th><th>Time, laptop GPU</th><th>Time, CPU</th></tr></thead><tbody><tr><td>VGG16-BN</td><td>94.44%</td><td>92.16%</td><td>96.49%</td><td>56.2 MB</td><td>0.041 s</td><td>0.097 s</td></tr><tr><td>Xception</td><td>94.44%</td><td>94.12%</td><td>94.74%</td><td>79.4 MB</td><td>0.024 s</td><td>0.040 s</td></tr><tr><td>EfficientNet-B0</td><td>98.15%</td><td>100%</td><td>96.49%</td><td>15.3 MB</td><td>0.017 s</td><td>0.169 s</td></tr><tr class="me"><td>LeuLDA-Net</td><td>97.22%</td><td>96.08%</td><td>98.25%</td><td>157.7 MB</td><td>0.053 s</td><td>0.167 s</td></tr></tbody></table></div>
+ <p>LeuLDA-Net is the largest because it carries two networks, with 41.3 million learnt values. It still needs well under a second per photograph on an ordinary computer. For a phone, a lighter model such as EfficientNet-B0 would be a sensible choice.</p>
+ <details><summary>Beside published studies</summary><table class="stack"><thead><tr><th>Study</th><th>Data and task</th><th>Result</th></tr></thead><tbody><tr><td>Feng et al., 2026 <sup><a href="#ref10">10</a></sup></td><td>Photographs: normal, leukoplakia, malignant</td><td>91.1% internal, 90.5% external accuracy</td></tr><tr><td>Vinayahalingam et al., 2024 <sup><a href="#ref24">24</a></sup></td><td>Swin transformer, 4,161 photographs, leukoplakia</td><td>AUC 0.938</td></tr><tr><td>Vaira et al., 2026 <sup><a href="#ref25">25</a></sup></td><td>Gemini 2.5, 350 patients</td><td>97.1% accuracy</td></tr><tr><td>Krishnan et al., 2026 <sup><a href="#ref14">14</a></sup></td><td>Two-branch model, tongue and lip images</td><td>89.2% accuracy</td></tr><tr class="me"><td>This study</td><td>Leukoplakia or normal, 539 photographs</td><td>93.7% accuracy, AUC 0.983</td></tr></tbody></table><p>The tasks, data and testing differ, so these results cannot be ranked.</p></details>
+</div></section>
+
+<section class="band pale" id="trust"><div class="in"><h2>Can its answer be believed?</h2>
+ <div class="two top"><div class="st"><h3>The stated chance is close to the truth</h3><div class="chart"><img src="img/calibration.png" alt="Reliability diagram and distribution of predicted probabilities"></div><p>A well-calibrated model that says 90% should be right about 90% of the time. Here the stated probability was off by about 4 points on average (expected calibration error 0.043). The Brier score, where 0 is perfect, was 0.052.<sup><a href="#ref21">21</a></sup> Most answers were near 0 or 1. The few in the middle were the ones most often wrong.</p></div>
+ <div class="st"><h3>Using it beats two simple rules</h3><div class="chart"><img src="img/decision.png" alt="Decision curve: the model gives more net benefit than referring everyone or no one" style="max-height:340px;margin:auto"></div><p>Decision-curve analysis<sup><a href="#ref22">22</a></sup> asks whether using the tool helps more than referring everyone or no one. It did, across the whole range of cut-offs examined (0.05 to 0.90). These values belong to this dataset, where 47% of photographs show leukoplakia, and do not carry over to community screening.</p></div></div>
+ <h3>Which statistic answers which question</h3>
+ <table class="stack"><thead><tr><th>Method</th><th>The question it answers</th></tr></thead><tbody><tr><td><b>95% confidence interval</b> (Clopper–Pearson)</td><td>How sure are we about accuracy, sensitivity and specificity?</td></tr><tr><td><b>Bootstrap interval</b></td><td>How sure are we about AUC, Brier score and calibration error?</td></tr><tr><td><b>McNemar exact test</b></td><td>Do two models really differ on the same photographs? A p value below 0.05 counts as a real difference.</td></tr><tr><td><b>Mean and standard deviation</b></td><td>How much does the score change between the five rounds?</td></tr><tr><td><b>Brier score and calibration error</b></td><td>Can the stated probability be trusted?</td></tr><tr><td><b>Decision curve</b></td><td>Does using the tool help more than referring everyone or no one?</td></tr></tbody></table>
+ <p class="note"><b>About the heat maps.</b> They are made with Grad-CAM<sup><a href="#ref20">20</a></sup>, which traces which areas pushed the answer up. They covered the patch area in the example shown at the top, but this was checked only by eye. Agreement with areas marked by specialists has not been measured.</p>
+</div></section>
+
+<section class="band wine" id="screening"><div class="in"><h2>What would happen in a screening camp?</h2>
+ <p>Imagine 1,000 people, with the model working as well as it did in five-fold testing. Move the slider to change how common leukoplakia is in the group.</p>
+ <div class="two"><div class="st"><label for="prev">People with leukoplakia: <b id="pv"></b> in 100</label><input class="r" type="range" id="prev" min="1" max="50" value="5"><div><div class="big" id="ppv"></div><p>of flagged people truly have leukoplakia</p></div><ul class="key" id="key"></ul></div><div class="crowd" id="crowd" role="img" aria-label="Grid of 1,000 people coloured by outcome"></div></div>
+ <p>When the condition is rare, most people are healthy, so even a small error rate among them produces many false alarms. That is why every flagged case must be confirmed by a specialist. This is a calculation from the test results and not data from a real camp.</p>
+</div></section>
+
+<section class="band" id="tool"><div class="in"><h2>OralScan AI puts the model in a browser</h2>
+ <div class="two"><figure class="st"><img src="img/tool.jpg" alt="OralScan AI start screen with an upload area" style="border-radius:12px;border:1px solid var(--line)"><figcaption class="s">The start screen of the research prototype.</figcaption></figure>
+ <div class="st"><p>The user uploads a photograph, presses one button, and reads the result with its probability and an advice note, which can be printed as a report. No coding is needed.</p><p>Behind it, a React page sends the photograph to a FastAPI server running the model in PyTorch.</p><p>Three demonstration cases ran from start to finish. Separately, the re-trained model was given 15 photographs from SPDC and called all of them leukoplakia. <b>Their diagnoses are not confirmed</b>, so nobody can yet say whether those answers are right. A form is ready for a specialist to label them without seeing the AI result.</p><p>How easy the tool is to use has not been scored. The plan is for at least 12 healthcare professionals to rate it with the System Usability Scale.<sup><a href="#ref19">19</a>, <a href="#ref23">23</a></sup></p></div></div>
+</div></section>
+
+<section class="band rose" id="limits"><div class="in"><h2>What this study cannot claim</h2>
+ <div class="grid" id="lim"></div>
+ <h3 style="font-size:26px;margin-top:20px">SWOC at a glance</h3>
+ <div class="grid"><div><h3>Strengths</h3><p>Dedicated to leukoplakia, explainable, well calibrated, with a working website.</p></div><div><h3>Weaknesses</h3><p>One small dataset, two answers only, no external validation, no proven gain from the added parts.</p></div><div><h3>Opportunities</h3><p>Remote dentistry, smartphones, more conditions, data from several centres.</p></div><div><h3>Challenges</h3><p>Different cameras, look-alike patches, regulation and privacy.</p></div></div>
+ <h3 style="font-size:26px;margin-top:20px">What comes next</h3>
+ <div class="grid"><div><h3>Test on new patients</h3><p>Several Indian hospitals, with the diagnosis confirmed by histopathology.</p></div><div><h3>Ask the users</h3><p>Run the usability study and see how the tool fits into clinic work.</p></div><div><h3>Expand</h3><p>Recognise other oral conditions and cancer, and repeat the ablation on larger data.</p></div><div><h3>Reach</h3><p>Bring it to phones for health camps and remote dentistry.</p></div></div>
+ <p>Real use also needs a cut-off suited to screening, medical device approval (such as MDR 2017, the FDA or the EU AI Act), safe handling of patient images, training for clinicians, and continued monitoring.</p>
+</div></section>
+
+<section class="band" id="output"><div class="in"><h2>What the work has produced</h2>
+ <table class="stack"><thead><tr><th>Type</th><th>Details</th><th>Status</th></tr></thead><tbody><tr><td><b>Journal paper</b></td><td>JESH Part C, 2025;43(2):133–58, Taylor &amp; Francis</td><td>Scopus (Q3), SCIE</td></tr><tr><td><b>Journal paper</b></td><td>IJAIML, 2026;6(3):1129–47, on LeuLDA-Net</td><td>Scopus</td></tr><tr><td><b>Conference paper</b></td><td>ICT4SD 2025, Goa, Springer</td><td>Proceedings</td></tr><tr><td><b>Conference paper</b></td><td>ICCMC 2025, Erode, IEEE</td><td>Proceedings</td></tr><tr><td><b>Copyright</b></td><td>Diary No. LD-6541/2026-CO, 12 February 2026</td><td>Under examination</td></tr></tbody></table>
+ <p>The new knowledge is a model dedicated to leukoplakia, a careful testing method for small datasets, existing models re-tested on equal terms, and an openly reported finding that the added parts did not raise accuracy.</p>
+</div></section>
+
+<section class="band pale" id="questions"><div class="in"><h2>Questions people ask</h2><div id="qa"></div>
+ <details id="refs"><summary>References</summary><ol style="padding-left:1.6em">
+<li id="ref1">Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ. 2021;372:n71.</li>
+<li id="ref2">Rethlefsen ML, Kirtley S, Waffenschmidt S, et al. PRISMA-S: an extension to the PRISMA statement for reporting literature searches in systematic reviews. Syst Rev. 2021;10(1):39.</li>
+<li id="ref3">Adeoye J, Koohi-Moghadam M, Choi SW, et al. Predicting oral cancer risk in patients with oral leukoplakia and oral lichenoid mucositis using machine learning. J Big Data. 2023;10(1):39.</li>
+<li id="ref4">Peng J, Xu Z, Dan H, et al. Oral epithelial dysplasia detection and grading in oral leukoplakia using deep learning. BMC Oral Health. 2024;24(1):434.</li>
+<li id="ref5">Li XL, Zhou G. Deep learning in the diagnosis and prognosis of oral potentially malignant disorders. Cancer Screen Prev. 2024;3(4):203-13.</li>
+<li id="ref6">Li J, Zhou Y, Zhang M, et al. Next-generation AI framework for comprehensive oral leukoplakia evaluation and management. NPJ Digit Med. 2025;8(1):513.</li>
+<li id="ref7">Schwärzler J, Tolstaya E, Tichy A, et al. Machine learning versus clinicians for detection and classification of oral mucosal lesions. J Dent. 2025:105992.</li>
+<li id="ref8">GV HM. A novel approach using CapsNet and deep belief network for detection and identification of oral leukopenia. arXiv:2501.00876 [Preprint]. 2025.</li>
+<li id="ref9">Taqvi S. Deep learning for detection and classification of oral mucosal lesions. J Dent Clin Sci. 2025;1(1):23-30.</li>
+<li id="ref10">Feng L, Chen G, Chen H, et al. An interpretable AI system for oral leukoplakia progression. NPJ Digit Med. 2026;9(1):833.</li>
+<li id="ref11">Bharti A, Kashyap N, Kamboj M, et al. YOLOv8 powered deep learning framework for OPMD and oral cancer using intraoral images. Oral Surg Oral Med Oral Pathol Oral Radiol. 2026;142(2):238-59.</li>
+<li id="ref12">van Nistelrooij N, Trumet L, Tharandt F, et al. Artificial intelligence for keratosis characterization in histological samples of oral leukoplakia. Virchows Arch. 2026:1-17.</li>
+<li id="ref13">Vissamsetti NSS, Shivakanth G. A deep learning-based image processing framework for oral lesion classification. Eng Technol Appl Sci Res. 2026;16(2):33266-71.</li>
+<li id="ref14">Krishnan VG, Tiwari AK, Sumithra M, et al. Confidence-calibrated dual-branch detection of oral cancer from tongue and lips images. J Comput Biomed Inform. 2026;10(2).</li>
+<li id="ref15">Yu J, Huang R, Wang X, et al. A comparative study of single-stage and dual-stage classification models for OPMDs. BMC Oral Health. 2026;26(1):169.</li>
+<li id="ref16">Simonyan K, Zisserman A. Very deep convolutional networks for large-scale image recognition. In: Proc ICLR; 2015. arXiv:1409.1556.</li>
+<li id="ref17">Chollet F. Xception: deep learning with depthwise separable convolutions. In: Proc IEEE CVPR; 2017. p. 1251-8.</li>
+<li id="ref18">Buderer NM. Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. Acad Emerg Med. 1996;3(9):895-900.</li>
+<li id="ref19">Tullis TS, Stetson JN. A comparison of questionnaires for assessing website usability. In: Proc UPA Annual Conference; 2004. p. 1-12.</li>
+<li id="ref20">Selvaraju RR, Cogswell M, Das A, et al. Grad-CAM: visual explanations from deep networks via gradient-based localization. In: Proc IEEE ICCV; 2017. p. 618-26.</li>
+<li id="ref21">Van Calster B, McLernon DJ, van Smeden M, et al. Calibration: the Achilles heel of predictive analytics. BMC Med. 2019;17(1):230.</li>
+<li id="ref22">Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models. Med Decis Making. 2006;26(6):565-74.</li>
+<li id="ref23">Brooke J. SUS: a quick and dirty usability scale. In: Jordan PW, et al., editors. Usability Evaluation in Industry. London: Taylor &amp; Francis; 1996. p. 189-94.</li>
+<li id="ref24">Vinayahalingam S, van Nistelrooij N, Rothweiler R, et al. Advancements in diagnosing oral potentially malignant disorders: leveraging vision transformers. Clin Oral Investig. 2024;28(7):364.</li>
+<li id="ref25">Vaira LA, Lechien JR, Giudici F, et al. Image-based diagnosis of oral lesions: performance of a vision-language model versus human clinicians. Otolaryngol Head Neck Surg. 2026. doi:10.1002/ohn.70437.</li>
+</ol></details></div></section>
+</main>
+<footer class="band wine"><div class="in two top"><div class="st"><h3>Study and Development of AI Based Screening Tool for Precancerous Lesions in Oral Region</h3><p>Ph.D. research, Faculty of Science and Technology, School of Allied Sciences, AIHER, Sawangi (Meghe), Wardha.</p></div><div class="st"><p>This page explains a research prototype. It does not give medical advice. Anyone with a white patch in the mouth should see a dentist or doctor.</p><p>Example photographs: Dataset of Oral Mucosal Diseases, Apache-2.0. <a href="#top">Back to top</a></p></div></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),put=(i,a,f)=>$(i).innerHTML=a.map(f).join('');
+const bar=([l,w,v,on])=>`<div class="bar${on?' on':''}"><span>${l}</span><span><i style="width:${w}%"></i></span><span>${v}</span></div>`;
+put('funnel',[['Records found',100,'236'],['After duplicates',136/2.36,'136'],['Eligible',64/2.36,'64'],['Reviewed in detail',12/2.36,'12',1]],bar);
+$('lit').innerHTML='<thead><tr><th>Study</th><th>What they did</th><th>Reported result</th><th>What was still missing</th></tr></thead><tbody>'+[
+['Adeoye et al., 2023',3,'Cancer risk models from 26 or 15 clinical predictors','97% and 94% accuracy','Not based on images'],
+['Peng et al., 2024',4,'Grading of dysplasia on tissue slides, EfficientNet-B0','81.3% internal, 86.5% external','Needs a biopsy'],
+['Li and Zhou, 2024',5,'Review of deep learning for these disorders','Wide use of image networks','No model developed'],
+['Li et al., 2025',6,'Images combined with patient records','AUC 0.922 and 0.959','Predicts risk, does not detect leukoplakia'],
+['Schwärzler et al., 2025',7,'YOLOv8 on 11 lesion types','F1 0.80, AUROC 0.96','A single network'],
+['GV HM, 2025',8,'Capsule and deep belief networks','F1 up to 94.23%','Boxes must be drawn on images'],
+['Taqvi, 2025',9,'Review of networks for oral lesions','Promising, with data issues','Unexplained answers, data leakage'],
+['Feng et al., 2026',10,'Screening and outlining of several disorders','91.1% internal, 90.5% external','Many disorders together'],
+['Bharti et al., 2026',11,'YOLOv8 outlining on 583 images','mAP@50 98.8%','No sensitivity or specificity, one centre'],
+['van Nistelrooij et al., 2026',12,'Outlining on tissue slides','Dice above 0.92','Tissue slides only'],
+['Vissamsetti and Shivakanth, 2026',13,'Pretrained network, 3 classes','93.44% accuracy','Not specific to leukoplakia'],
+['Krishnan et al., 2026',14,'Two-branch network with attention','89.2%, AUROC 0.912','Oral cancer, not leukoplakia']
+].map(r=>`<tr><td><b>${r[0]}</b> <sup><a href="#ref${r[1]}">${r[1]}</a></sup></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')+'</tbody>';
+const g=([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`;
+put('gaps',[['Dedicated to one task','Few photo tools focus on leukoplakia. This one answers a single question: leukoplakia or normal?'],['Only a photograph','No biopsy, patient records or hand-drawn boxes are needed to get an answer.'],['Shows its reason','Every answer can be accompanied by a heat map of the areas that mattered.'],['Open comparison','Existing networks were re-tested on the same photographs, and the result was reported as found.']],g);
+put('split',[['Learning, normal',100,'229'],['Learning, leukoplakia',202/2.29,'202',1],['Test, normal',57/2.29,'57'],['Test, leukoplakia',51/2.29,'51',1]],bar);
+put('flow',[
+['The photograph','Every photo is made the same size and its colours are put on a common scale.','224 × 224 pixels, normalised with ImageNet mean and standard deviation.'],
+['Expert 1: fine detail','Good at texture, borders and surface, the small clues that separate a patch from normal lining.','VGG16 with batch normalisation.[16] Output 512 × 7 × 7.'],
+['Expert 2: overall view','Good at the larger picture, such as shape and surroundings.','Xception.[17] Output 2048 × 7 × 7, reduced to 512 channels by a 1 × 1 convolution.'],
+['GFF: combine','Decides how much to trust each expert, like weighing two opinions before deciding.','Gated Feature Fusion: a learnt weight per channel between the two branches.'],
+['DFE: near and wide','Looks at close and wide areas at the same time, because patches come in all sizes.','Dilated Feature Enhancement: parallel convolutions with dilation 1, 2, 3 and 5.'],
+['LAM: focus','Gives more weight to the important area, like shining a torch on the patch.','Lesion-Aware Attention Module: channel attention, then spatial attention with a 7 × 7 kernel. Grad-CAM is computed here.'],
+['The answer','One probability. Above 50%, the photo is called leukoplakia.','Global average pooling, dropout 0.3, one fully connected layer, sigmoid, threshold 0.5.']
+],([h,a,b])=>`<li><h3>${h}</h3><p>${a}</p><p class="s"><b>Technical:</b> ${b.replace(/\[(\d+)\]/,'<sup><a href="#ref$1">$1</a></sup>')}</p></li>`);
+put('sets',[['Software','PyTorch and timm, on a Kaggle NVIDIA GPU'],['Optimiser','Adam, weight decay 0.0001'],['Learning rate','0.00001 for the two networks, 0.0001 for new layers, halved when progress stalls'],['Batch and rounds','32 photographs, up to 60 rounds, early stopping after 10 without improvement'],['Loss','Binary cross-entropy on the logit'],['Random variation','Horizontal flip, RandAugment (N = 2, M = 9), random erasing (p = 0.25)'],['Split','Stratified 80:20, random seed 42']],r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`);
+$('dots').innerHTML='<i class="o"></i>'.repeat(51)+'<i></i>'.repeat(56)+'<i class="x"></i>';
+put('folds',[['Round 1',95.37],['Round 2',96.30],['Round 3',89.81],['Round 4',92.59],['Round 5',94.39]].map(r=>[r[0],r[1],r[1].toFixed(1)+'%',1]),bar);
+const of=a=>a.map(([l,n,o])=>[l,n/1.08,n+' / 108',o]);
+put('models',of([['VGG16-BN',102],['Xception',102],['EfficientNet-B0',106],['LeuLDA-Net',105,1]]),bar);
+put('abl',of([['Full model',103,1],['Without GFF',102],['Without DFE',103],['Without LAM',104]]),bar);
+put('lim',[['Not tested elsewhere','There is no external validation. All 539 photographs come from one public source, and cameras, populations and habits were not recorded.'],['Only two answers','It knows normal and leukoplakia. Other white patches may be confused with leukoplakia.'],['A small dataset','With no patient identities, photographs were split and not patients, so one person could appear on both sides.'],['Labels','Not every expert label was confirmed by biopsy.'],['No user study yet','Clinicians have not formally rated the website.'],['Extra parts not proven','The ablation study did not show that GFF, DFE or LAM improves accuracy.']],g);
+put('qa',[['Is it 99% or 94%?','Use 94%. The 99% came from one set of 108 photographs that was also used to pick the best version of the model. The 94% comes from testing all 539 photographs once each, with the version chosen on separate photographs.'],
+['If it is not better than other models, what is new?','It is dedicated to leukoplakia, it shows which areas influenced its answer, it runs as a website, and it was compared with other models on equal terms, with the result reported openly.'],
+['Can it replace a biopsy?','No. It can only help decide who should see a specialist. The biopsy remains the reference.'],
+['Can a clinic use it today?','No. It must first be tested on new patients with a confirmed diagnosis, and approved as a medical device.'],
+['What does a p value above 0.05 mean here?','The gap between two models is small enough to be explained by chance. It shows no clear difference. It does not prove that the models are equal.'],
+['Why use two networks?','The idea was that one reads fine texture and the other the wider context. When trained the same way, the pair scored 105 of 108 and each alone scored 102, but that gap was not statistically significant.']],([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`);
+// picture slider
+const wipe=()=>$('wp').style.setProperty('--x',$('wipe').value+'%');$('wipe').addEventListener('input',wipe);wipe();
+const show=k=>{$('w1').src=`img/${k}.jpg`;$('w2').src=`img/${k}-heat.jpg`;$('w1').alt=k=='olk'?'Photograph of a mouth with leukoplakia':'Photograph of a healthy mouth';for(const b of['olk','normal'])$('b-'+b).setAttribute('aria-pressed',b==k)};
+for(const b of['olk','normal'])$('b-'+b).onclick=()=>show(b);
+// screening simulator: mean sensitivity and specificity of the five folds
+const SE=.9329,SP=.9404;$('crowd').innerHTML='<i></i>'.repeat(1000);const cells=[...$('crowd').children];
+const sim=()=>{const p=+$('prev').value,sick=p*10,tp=Math.round(sick*SE),fn=sick-tp,fp=Math.round((1000-sick)*(1-SP)),tn=1000-sick-fp,x=p/100;
+$('pv').textContent=p;$('ppv').textContent=Math.round(100*x*SE/(x*SE+(1-x)*(1-SP)))+'%';
+cells.forEach((c,i)=>c.className=i<tp?'tp':i<tp+fp?'fp':i<tp+fp+fn?'fn':'');
+put('key',[['#8fb0ff',tp,'have it and are flagged'],['#e0604c',fp,'are healthy but flagged'],['#fff',fn,'have it but are missed'],['color-mix(in srgb,var(--soft) 42%,transparent)',tn,'are healthy and cleared']],r=>`<li><i style="background:${r[0]}"></i><b>${r[1]}</b><span>${r[2]}</span></li>`)};
+$('prev').addEventListener('input',sim);sim();
+// architecture drawing
+const svg=$('arch'),draw=()=>{const w=svg.clientWidth,N=w<760;let s='';
+const b=(x,y,bw,h,t,d,f)=>{s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="10" fill="${f||'var(--rose)'}"/><text x="${x+bw/2}" y="${y+h/2-(d?3:-5)}" text-anchor="middle"${f=='var(--wine)'?' style="fill:#fff"':''}>${t}</text>`+(d?`<text class="t" x="${x+bw/2}" y="${y+h/2+16}" text-anchor="middle"${f=='var(--wine)'?' style="fill:#fff"':''}>${d}</text>`:'')};
+const l=p=>s+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#m)"/>`;
+s='<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="var(--ink)"/></marker></defs>';
+if(N){const h=w/2,q=(w-16)/2;b(h-70,4,140,48,'Photo');l(`M${h} 52V70H${q/2}V86`);l(`M${h} 70H${w-q/2}V86`);b(0,88,q,62,'Expert 1','VGG16-BN');b(w-q,88,q,62,'Expert 2','Xception');l(`M${q/2} 150V170H${h}V186`);s+=`<path d="M${w-q/2} 150V170H${h}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+[['Combine','GFF'],['Near and wide','DFE'],['Focus','LAM']].forEach((t,i)=>{b(h-90,188+i*88,180,62,...t);l(`M${h} ${250+i*88}V${274+i*88}`)});b(h-110,452,220,62,'Probability','leukoplakia or normal','var(--wine)');svg.setAttribute('height',520);svg.setAttribute('viewBox',`0 0 ${w} 520`)}
+else{const u=w/100,c=110;b(0,c-34,11*u,68,'Photo');b(16*u,20,19*u,72,'Expert 1: detail','VGG16-BN');b(16*u,128,19*u,72,'Expert 2: overall','Xception');l(`M${11*u} ${c}H${13.5*u}V56H${15.7*u}`);l(`M${13.5*u} ${c}V164H${15.7*u}`);
+s+=`<path d="M${35*u} 56H${37.5*u}V164H${35*u}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;l(`M${37.5*u} ${c}H${39.7*u}`);
+[['Combine','GFF'],['Near and wide','DFE'],['Focus','LAM']].forEach((t,i)=>{b((40+i*16)*u,c-36,13*u,72,...t);l(`M${(53+i*16)*u} ${c}H${(55.7+i*16)*u}`)});
+b(88*u,c-36,12*u,72,'Answer','0 to 100%','var(--wine)');l(`M${78.5*u} 146V188`);b(70*u,190,17*u,46,'Heat map');svg.setAttribute('height',244);svg.setAttribute('viewBox',`0 0 ${w} 244`)}
+svg.innerHTML=s};
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#ref"]'))$('refs').open=true});
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
